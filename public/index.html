@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi de thèse & bibliographie</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📚 Suivi de thèse</h1>
+    <nav class="tabs">
+      <button class="tab active" data-view="dashboard">Tableau de bord</button>
+      <button class="tab" data-view="chapters">Rédaction</button>
+      <button class="tab" data-view="library">Bibliothèque</button>
+      <button class="tab" data-view="bibliography">Bibliographie</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Tableau de bord -->
+    <section id="dashboard" class="view active"></section>
+
+    <!-- Rédaction -->
+    <section id="chapters" class="view">
+      <div class="view-head">
+        <h2>Avancement de la rédaction</h2>
+        <button class="btn primary" id="add-chapter">+ Chapitre</button>
+      </div>
+      <div id="chapters-list" class="cards"></div>
+    </section>
+
+    <!-- Bibliothèque -->
+    <section id="library" class="view">
+      <div class="view-head">
+        <h2>Bibliothèque de sources</h2>
+        <div class="head-actions">
+          <button class="btn" id="import-btn">Importer (BibTeX / RIS)</button>
+          <a class="btn" href="/api/export/bibtex" download="bibliographie.bib">Export .bib</a>
+          <a class="btn" href="/api/export/ris" download="bibliographie.ris">Export .ris</a>
+          <button class="btn primary" id="add-source">+ Source</button>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Rechercher (titre, auteur, mot-clé)…" />
+        <select id="filter-theme">
+          <option value="">Tous les thèmes</option>
+          <option value="littérature">Littérature théorique</option>
+          <option value="terrain">Données de terrain</option>
+          <option value="corpus">Corpus</option>
+          <option value="méthodo">Méthodologie</option>
+        </select>
+        <select id="filter-reading">
+          <option value="">Toute lecture</option>
+          <option value="a_lire">À lire</option>
+          <option value="en_cours">En cours</option>
+          <option value="lu">Lu</option>
+        </select>
+      </div>
+      <div id="sources-list" class="source-table"></div>
+    </section>
+
+    <!-- Bibliographie -->
+    <section id="bibliography" class="view">
+      <div class="view-head">
+        <h2>Bibliographie générée</h2>
+        <div class="head-actions">
+          <select id="biblio-style">
+            <option value="apa">APA (7e)</option>
+            <option value="iso690">ISO 690</option>
+          </select>
+          <label class="check"><input type="checkbox" id="biblio-cited" /> Sources citées uniquement</label>
+          <button class="btn" id="copy-biblio">Copier</button>
+        </div>
+      </div>
+      <div id="biblio-output" class="biblio"></div>
+    </section>
+  </main>
+
+  <!-- Fenêtre modale générique -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modal-title"></h3><button id="modal-close" class="icon-btn">✕</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

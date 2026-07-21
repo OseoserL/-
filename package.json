@@ -1,0 +1,26 @@
+{
+  "name": "these-tracker",
+  "version": "1.0.0",
+  "description": "Application de suivi de rédaction de thèse et de gestion bibliographique pour doctorant·es et chercheur·es en sociologie du langage",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "these",
+    "phd",
+    "bibliographie",
+    "zotero",
+    "bibtex",
+    "sociolinguistique",
+    "recherche"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}
